@@ -23,6 +23,14 @@
             font-family: 'VT323', monospace;
         }
 
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            padding: 2rem;
+        }
+
         h1 {
             font-size: 4rem;
             color: #2a2a2a;
@@ -30,17 +38,89 @@
             text-transform: uppercase;
         }
 
-        @media (max-width: 600px) {
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            font-size: 1.5rem;
+            color: #2a2a2a;
+            line-height: 1.8;
+        }
+
+        .contact-left,
+        .contact-right {
+            text-align: center;
+        }
+
+        .contact-left p,
+        .contact-right p {
+            margin: 0.25rem 0;
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
             h1 {
                 font-size: 2rem;
-                padding: 1rem;
                 text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                font-size: 1.25rem;
             }
         }
     </style>
 </head>
 <body>
-    <h1>Nash Research LLC</h1>
+    <div class="container">
+        <h1>Nash Research LLC</h1>
+        
+        <div class="contact-grid">
+            <div class="contact-left">
+                <p class="name">Justin Seeley</p>
+                <p><span data-e="anVzdGlu" data-e2="QG5hc2hyZXMuY29t"></span></p>
+                <p><span data-p="NDI1LTk0MS0xMTM5"></span></p>
+            </div>
+            <div class="contact-right">
+                <p><span data-a="NTIyIFcgUklWRVJTSURFIEFWRSBTVEUgTg=="></span></p>
+                <p><span data-a2="U1BPS0FORSwgV0EsIDk5MjAxLTA1ODE="></span></p>
+                <p><span data-a3="VU5JVEVEIFNUQVRFUw=="></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Decode and display protected contact info
+        document.addEventListener('DOMContentLoaded', function() {
+            const d = atob;
+            
+            // Email (split to further confuse scrapers)
+            const emailEl = document.querySelector('[data-e]');
+            if (emailEl) {
+                emailEl.textContent = d(emailEl.dataset.e) + d(emailEl.dataset.e2);
+            }
+            
+            // Phone
+            const phoneEl = document.querySelector('[data-p]');
+            if (phoneEl) {
+                phoneEl.textContent = d(phoneEl.dataset.p);
+            }
+            
+            // Address parts
+            const addr1 = document.querySelector('[data-a]');
+            const addr2 = document.querySelector('[data-a2]');
+            const addr3 = document.querySelector('[data-a3]');
+            
+            if (addr1) addr1.textContent = d(addr1.dataset.a);
+            if (addr2) addr2.textContent = d(addr2.dataset.a2);
+            if (addr3) addr3.textContent = d(addr3.dataset.a3);
+        });
+    </script>
 </body>
 </html>
-
